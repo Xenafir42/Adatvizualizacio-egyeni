@@ -1,0 +1,25 @@
+{
+    "years": [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
+    "listeningHoursPerWeek": {
+      "globalAverage": [17.8, 18.6, 19.2, 20.0, 20.1, 20.3, 20.5, 20.7]
+    },
+    "genreShare": {
+      "Pop":       [35, 34, 33, 33, 32, 31, 31, 30],
+      "HipHop":    [18, 19, 20, 21, 21, 22, 22, 22],
+      "Rock":      [16, 15, 15, 14, 14, 13, 12, 12],
+      "Latin":     [8, 9, 10, 11, 12, 13, 14, 15],
+      "Afrobeats": [2, 3, 4, 5, 7, 8, 10, 11],
+      "Electronic":[10, 10, 9, 8, 7, 7, 6, 6],
+      "Other":     [11, 10, 9, 8, 7, 6, 5, 4]
+    },
+    "platformShare2025": {
+      "Spotify": 31.5,
+      "Apple Music": 16.2,
+      "YouTube Music": 14.8,
+      "Amazon Music": 12.1,
+      "Tencent Music": 8.9,
+      "Deezer": 3.7,
+      "Others": 12.8
+    }
+  }
+  

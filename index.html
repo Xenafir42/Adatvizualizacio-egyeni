@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zenehallgatási trendek 2018–2025</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      text-align: center;
+      padding: 2rem;
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    h1 {
+      margin-bottom: 0.5rem;
+      font-size: 2.5rem;
+    }
+
+    p.subtitle {
+      font-size: 1.1rem;
+      color: #cce5ff;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 2rem auto;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 2rem;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+
+    section {
+      margin-bottom: 3rem;
+    }
+
+    h2 {
+      border-left: 5px solid #00bcd4;
+      padding-left: 10px;
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+
+    canvas {
+      width: 100% !important;
+      max-width: 900px;
+      height: 400px !important;
+      margin: 0 auto;
+      display: block;
+    }
+
+    .chart-card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+      padding: 1.5rem;
+      margin: 0 auto;
+      width: 80%;
+      transition: transform 0.3s ease;
+    }
+
+    .chart-card:hover {
+      transform: scale(1.02);
+    }
+
+    .explanation {
+      font-size: 0.95rem;
+      color: #e0f7fa;
+      margin-top: 1rem;
+      line-height: 1.5;
+      background: rgba(255,255,255,0.08);
+      padding: 1rem;
+      border-radius: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+      color: #ccc;
+      background: rgba(0, 0, 0, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Zenehallgatási trendek 2018–2025</h1>
+    <p class="subtitle">Globális adatok a hallgatási szokásokról, műfajokról és platformokról</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>🎧 Átlagos hallgatási idő (óra / hét)</h2>
+      <p>Az elmúlt években folyamatosan nőtt az emberek által zenére fordított idő. A streaming szolgáltatások
+      térnyerése és a mobilplatformok elérhetősége meghatározó tényezők voltak a növekedésben.</p>
+      <canvas id="hoursChart"></canvas>
+      <div class="explanation">
+        <strong>Mit mutat ez a diagram?</strong><br>
+        A vonaldiagram az emberek heti zenehallgatásra szánt idejét szemlélteti 2018 és 2025 között.  
+        Látható, hogy a pandémia idején (2020–2021) az érték különösen megugrott, majd stabilizálódott.  
+        Ez a növekedés a streaming-szolgáltatások általános elterjedésével és az okostelefonok szerepének erősödésével magyarázható.
+      </div>
+    </section>
+
+    <section>
+      <h2>🎵 Műfajok aránya a streamingben</h2>
+      <p>A pop és a hip-hop továbbra is uralja a zenei piacot, miközben a latin és az afrobeats műfajok 
+      dinamikusan növekedtek az utóbbi években, új közönségeket szólítva meg világszerte.</p>
+      <canvas id="genreChart"></canvas>
+      <div class="explanation">
+        <strong>Mit láthatunk itt?</strong><br>
+        A halmozott oszlopdiagram azt mutatja, hogyan változott a különböző műfajok népszerűsége az évek során.  
+        A pop és a hip-hop együtt a teljes piac több mint felét adja, de a latin és afrobeats műfajok aránya is gyorsan növekszik.  
+        A rock és elektronikus zene viszont fokozatosan visszaszorul a streaming korszakában.
+      </div>
+    </section>
+
+    <section>
+      <h2>📱 Zenehallgatási platformok részesedése (2025)</h2>
+      <p>A Spotify továbbra is piacvezető a streaming szolgáltatások között, miközben az Apple Music és 
+      a YouTube Music stabilan tartja pozícióját. Az ázsiai piacokon a Tencent Music egyre jelentősebb szereplő.</p>
+      <div class="chart-card">
+        <canvas id="platformChart"></canvas>
+      </div>
+      <div class="explanation">
+        <strong>Hogyan értelmezzük?</strong><br>
+        A kördiagram a 2025-ös év zenehallgatási platformjainak piaci megoszlását mutatja.  
+        A <span style="color:#1DB954;font-weight:bold;">Spotify</span> messze a legnagyobb szereplő, több mint 30%-os részesedéssel.  
+        A <span style="color:#FA243C;font-weight:bold;">Apple Music</span> és a <span style="color:#FFCC00;font-weight:bold;">YouTube Music</span> stabil második és harmadik helyet foglalnak el.  
+        Az alternatív platformok, például a <span style="color:#AA66CC;font-weight:bold;">Tencent Music</span> és a <span style="color:#FF8800;font-weight:bold;">Deezer</span>, regionális szinten még mindig fontosak, 
+        de globálisan kisebb részesedéssel rendelkeznek.
+      </div>
+    </section>
+
+    <section>
+      <h2>⭐ Top 10 Legnépszerűbb Előadók</h2>
+      <p>A Last.fm közösségi adatai alapján ezek a művészek dominálják a zenei színteret világszerte. 
+      Taylor Swift vezeti a listát, de a hip-hop előadók is erős jelenlétet mutatnak.</p>
+      <div class="chart-card">
+        <canvas id="topArtistsChart"></canvas>
+      </div>
+      <div class="explanation">
+        <strong>Mit mutat ez a diagram?</strong><br>
+        A vízszintes oszlopdiagram a globálisan legtöbbet hallgatott előadókat jeleníti meg 2025-ös adatok szerint.  
+        <span style="color:#FF69B4;font-weight:bold;">Taylor Swift</span> messze vezet 3,5 milliárd hallgatással, 
+        míg a <span style="color:#9C27B0;font-weight:bold;">Kanye West</span> és 
+        <span style="color:#E91E63;font-weight:bold;">Radiohead</span> is kiemelkedő népszerűséggel rendelkeznek.  
+        A lista tükrözi a pop és hip-hop műfajok dominanciáját a modern zenei kultúrában.
+      </div>
+    </section>
+
+    <section>
+      <h2>🎯 Műfajok Eloszlása Közösségi Tagek Alapján</h2>
+      <p>A Last.fm felhasználói aktívan címkézik a zenéket, ami valós képet ad a műfajok relatív 
+      népszerűségéről a közösségben. A rock továbbra is a legaktívabban címkézett kategória.</p>
+      <div class="chart-card">
+        <canvas id="genreRadarChart"></canvas>
+      </div>
+      <div class="explanation">
+        <strong>Hogyan értelmezzük?</strong><br>
+        A radar diagram a különböző zenei műfajok közösségi aktivitását mutatja címkézések (taggings) alapján.  
+        A <span style="color:#FF6384;font-weight:bold;">rock</span> és 
+        <span style="color:#36A2EB;font-weight:bold;">electronic</span> műfajok vezetik a listát, 
+        ami rámutat arra, hogy ezek a stílusok kifejezetten aktív és elkötelezett rajongótáborral rendelkeznek.  
+        A diagram nem feltétlenül a hallgatási számokat, hanem inkább a közösségi elkötelezettséget tükrözi.
+      </div>
+    </section>
+
+    <section>
+      <h2>🔥 iTunes Top Dalok (Scraping)</h2>
+      <p>Az iTunes Charts valós idejű adatai alapján ezek a dalok dominálják most a piacot. 
+      Az adatok közvetlenül az iTunes RSS feed-ből kerülnek scrape-elésre, így mindig friss tartalmakat látsz.</p>
+      <div class="chart-card">
+        <canvas id="itunesChart"></canvas>
+      </div>
+      <div class="explanation">
+        <strong>Mit mutat ez a diagram?</strong><br>
+        A polar area diagram az iTunes platform aktuális top 10 dalát jeleníti meg valós időben.  
+        Az egyes szegmensek mérete a dal chart pozícióját tükrözi - minél nagyobb a terület, annál magasabb helyen áll a listán.  
+        Ez a vizualizáció lehetővé teszi, hogy gyorsan áttekintsük, mely dalok dominálják most a mainstream piacot, 
+        és azonnal lássuk az aktuális zenei trendeket. Az adatok folyamatosan frissülnek, így mindig az iTunes legfrissebb slágerlistáját láthatod.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Készült adatvizualizációs projektként — 2025
+  </footer>
+
+  <script>
+    // JSON adatok
+    const data = {
+      "years": [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
+      "listeningHoursPerWeek": {
+        "globalAverage": [17.8, 18.6, 19.2, 20.0, 20.1, 20.3, 20.5, 20.7]
+      },
+      "genreShare": {
+        "Pop":       [35, 34, 33, 33, 32, 31, 31, 30],
+        "HipHop":    [18, 19, 20, 21, 21, 22, 22, 22],
+        "Rock":      [16, 15, 15, 14, 14, 13, 12, 12],
+        "Latin":     [8, 9, 10, 11, 12, 13, 14, 15],
+        "Afrobeats": [2, 3, 4, 5, 7, 8, 10, 11],
+        "Electronic":[10, 10, 9, 8, 7, 7, 6, 6],
+        "Other":     [11, 10, 9, 8, 7, 6, 5, 4]
+      },
+      "platformShare2025": {
+        "Spotify": 31.5,
+        "Apple Music": 16.2,
+        "YouTube Music": 14.8,
+        "Amazon Music": 12.1,
+        "Tencent Music": 8.9,
+        "Deezer": 3.7,
+        "Others": 12.8
+      }
+    };
+
+    // Last.fm API kulcs
+    const LASTFM_API_KEY = '9a5fcd11a0872341e02d43643a64f7ff';
+    const LASTFM_BASE_URL = 'https://ws.audioscrobbler.com/2.0/';
+
+    // Ensure Chart.js uses the device pixel ratio for crisp rendering on HiDPI displays
+    Chart.defaults.devicePixelRatio = Math.max(1, window.devicePixelRatio || 1);
+    // Default animation timing
+    Chart.defaults.animation = Chart.defaults.animation || {};
+    Chart.defaults.animation.duration = 600;
+
+    // 1️⃣ Hallgatási idő diagram
+    new Chart(document.getElementById("hoursChart"), {
+      type: "line",
+      data: {
+        labels: data.years,
+        datasets: [{
+          label: "Átlagos hallgatási idő (óra/hét)",
+          data: data.listeningHoursPerWeek.globalAverage,
+          borderColor: "#00bcd4",
+          backgroundColor: "rgba(0, 188, 212, 0.22)",
+          tension: 0.3,
+          fill: true,
+          pointRadius: 5,
+          pointHoverRadius: 12,
+          pointHoverBorderWidth: 3,
+          pointBackgroundColor: "#ffffff",
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        animation: { duration: 600, easing: 'easeOutQuart' },
+        plugins: {
+          legend: { labels: { color: "white" } },
+          tooltip: {
+            backgroundColor: "rgba(0,0,0,0.8)",
+            titleColor: "white",
+            bodyColor: "white",
+            padding: 10,
+            callbacks: {
+              label: function(context) {
+                return `Átlag: ${context.formattedValue} óra / hét`;
+              }
+            }
+          }
+        },
+        interaction: { mode: 'nearest', intersect: false },
+        onHover: (evt, active) => { evt.native.target.style.cursor = active.length ? 'pointer' : 'default'; },
+        scales: {
+          x: { ticks: { color: "white" } },
+          y: { ticks: { color: "white" } }
+        }
+      }
+    });
+
+    // 2️⃣ Műfajok aránya diagram
+    (function() {
+      const genres = Object.keys(data.genreShare);
+      const datasets = genres.map((genre, i) => {
+        const hue = Math.round((i * 55) % 360);
+        const base = `hsl(${hue}, 70%, 55%)`;
+        const hover = `hsl(${hue}, 78%, 45%)`;
+        return {
+          label: genre,
+          data: data.genreShare[genre],
+          backgroundColor: base,
+          hoverBackgroundColor: hover,
+          hoverBorderColor: '#ffffff',
+          hoverBorderWidth: 2
+        };
+      });
+
+      new Chart(document.getElementById("genreChart"), {
+        type: "bar",
+        data: { labels: data.years, datasets: datasets },
+        options: {
+          responsive: true,
+          animation: { duration: 500, easing: 'easeOutQuart' },
+          plugins: {
+            legend: { labels: { color: "white" } },
+            tooltip: {
+              backgroundColor: "rgba(0,0,0,0.8)",
+              titleColor: "white",
+              bodyColor: "white",
+              padding: 10,
+              callbacks: {
+                label: function(context) { return `${context.dataset.label}: ${context.formattedValue}%`; }
+              }
+            }
+          },
+          interaction: { mode: 'nearest', intersect: true },
+          onHover: (evt, active) => { evt.native.target.style.cursor = active.length ? 'pointer' : 'default'; },
+          scales: {
+            x: { stacked: true, ticks: { color: "white" } },
+            y: { stacked: true, ticks: { color: "white" } }
+          }
+        }
+      });
+    })();
+
+    // 3️⃣ Platformok diagram
+    new Chart(document.getElementById("platformChart"), {
+      type: "doughnut",
+      data: {
+        labels: Object.keys(data.platformShare2025),
+        datasets: [{
+          data: Object.values(data.platformShare2025),
+          backgroundColor: [
+            "#1DB954", "#FA243C", "#FFCC00", "#00A8E8",
+            "#AA66CC", "#FF8800", "#999999"
+          ],
+          borderWidth: 3,
+          borderColor: "rgba(255,255,255,0.1)",
+          hoverOffset: 25
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 700, easing: 'easeOutQuart' },
+        cutout: "60%",
+        plugins: {
+          legend: {
+            position: "bottom",
+            labels: { color: "white", font: { size: 14 } }
+          },
+          tooltip: {
+            backgroundColor: "rgba(0,0,0,0.85)",
+            titleColor: "#fff",
+            bodyColor: "#fff",
+            padding: 10,
+            callbacks: {
+              label: function(context) {
+                return ` ${context.label}: ${context.raw}%`;
+              }
+            }
+          }
+        }
+      }
+    });
+
+    // 4️⃣ Top Előadók diagram - Dinamikus API betöltés
+    async function loadTopArtists() {
+      try {
+        const response = await fetch(`${LASTFM_BASE_URL}?method=chart.gettopartists&api_key=${LASTFM_API_KEY}&format=json&limit=10`);
+        const result = await response.json();
+        
+        const artists = result.artists.artist;
+        const labels = artists.map(a => a.name);
+        const playcounts = artists.map(a => Math.round(a.playcount / 1000000)); // millió
+
+        new Chart(document.getElementById("topArtistsChart"), {
+          type: "bar",
+          data: {
+            labels: labels,
+            datasets: [{
+              label: "Hallgatási szám (millió)",
+              data: playcounts,
+              backgroundColor: [
+                "#FF69B4", "#9C27B0", "#E91E63", "#673AB7",
+                "#3F51B5", "#F06292", "#BA68C8", "#EC407A",
+                "#AB47BC", "#FF4081"
+              ],
+              borderColor: "rgba(255,255,255,0.2)",
+              borderWidth: 2,
+              hoverBackgroundColor: "rgba(255,255,255,0.8)",
+              hoverBorderColor: "#ffffff",
+              hoverBorderWidth: 3
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            animation: { duration: 800, easing: 'easeOutBounce' },
+            plugins: {
+              legend: {
+                display: false
+              },
+              tooltip: {
+                backgroundColor: "rgba(0,0,0,0.85)",
+                titleColor: "#fff",
+                bodyColor: "#fff",
+                padding: 12,
+                callbacks: {
+                  label: function(context) {
+                    return ` ${context.formattedValue} millió hallgatás`;
+                  }
+                }
+              }
+            },
+            interaction: { mode: 'nearest', intersect: true },
+            onHover: (evt, active) => { evt.native.target.style.cursor = active.length ? 'pointer' : 'default'; },
+            scales: {
+              x: {
+                ticks: { color: "white" },
+                grid: { color: "rgba(255,255,255,0.1)" }
+              },
+              y: {
+                ticks: { color: "white", font: { size: 12 } },
+                grid: { display: false }
+              }
+            }
+          }
+        });
+      } catch (error) {
+        console.error('Hiba a top előadók betöltésekor:', error);
+      }
+    }
+
+    // 5️⃣ Műfajok Radar diagram - Dinamikus API betöltés
+    async function loadGenreTags() {
+      try {
+        const response = await fetch(`${LASTFM_BASE_URL}?method=chart.gettoptags&api_key=${LASTFM_API_KEY}&format=json&limit=8`);
+        const result = await response.json();
+        
+        const tags = result.tags.tag;
+        const labels = tags.map(t => t.name.charAt(0).toUpperCase() + t.name.slice(1));
+        const taggings = tags.map(t => parseInt(t.taggings));
+
+        new Chart(document.getElementById("genreRadarChart"), {
+          type: "radar",
+          data: {
+            labels: labels,
+            datasets: [{
+              label: "Közösségi címkézések száma",
+              data: taggings,
+              backgroundColor: "rgba(0, 188, 212, 0.25)",
+              borderColor: "#00bcd4",
+              borderWidth: 3,
+              pointBackgroundColor: "#00bcd4",
+              pointBorderColor: "#fff",
+              pointBorderWidth: 2,
+              pointRadius: 6,
+              pointHoverRadius: 10,
+              pointHoverBackgroundColor: "#fff",
+              pointHoverBorderColor: "#00bcd4",
+              pointHoverBorderWidth: 3
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: { duration: 800, easing: 'easeInOutQuart' },
+            plugins: {
+              legend: {
+                labels: { color: "white", font: { size: 14 } }
+              },
+              tooltip: {
+                backgroundColor: "rgba(0,0,0,0.85)",
+                titleColor: "#fff",
+                bodyColor: "#fff",
+                padding: 10,
+                callbacks: {
+                  label: function(context) {
+                    return ` ${(context.raw / 1000000).toFixed(2)}M címkézés`;
+                  }
+                }
+              }
+            },
+            scales: {
+              r: {
+                ticks: {
+                  color: "white",
+                  backdropColor: "rgba(0,0,0,0)",
+                  callback: function(value) {
+                    return (value / 1000000).toFixed(1) + 'M';
+                  }
+                },
+                grid: { color: "rgba(255,255,255,0.2)" },
+                angleLines: { color: "rgba(255,255,255,0.2)" },
+                pointLabels: {
+                  color: "white",
+                  font: { size: 13, weight: 'bold' }
+                }
+              }
+            }
+          }
+        });
+      } catch (error) {
+        console.error('Hiba a műfajok betöltésekor:', error);
+      }
+    }
+
+    // API adatok betöltése
+    loadTopArtists();
+    loadGenreTags();
+
+    // 6️⃣ iTunes Chart Scraping
+    async function loadItunesChart() {
+      try {
+        // CORS proxy használata az iTunes RSS feed eléréséhez
+        const proxyUrl = 'https://api.allorigins.win/raw?url=';
+        const itunesUrl = 'https://itunes.apple.com/us/rss/topsongs/limit=10/json';
+        
+        const response = await fetch(proxyUrl + encodeURIComponent(itunesUrl));
+        const data = await response.json();
+        
+        const songs = data.feed.entry;
+        const labels = songs.map((song, index) => `${index + 1}. ${song['im:name'].label}`);
+        const artists = songs.map(song => song['im:artist'].label);
+        
+        // Pozíciók alapján értékek (10-től 1-ig, hogy a top dal legyen a legnagyobb)
+        const values = songs.map((_, index) => 10 - index);
+
+        new Chart(document.getElementById("itunesChart"), {
+          type: "polarArea",
+          data: {
+            labels: labels,
+            datasets: [{
+              label: "Chart pozíció (fordított)",
+              data: values,
+              backgroundColor: [
+                "rgba(255, 99, 132, 0.7)",
+                "rgba(54, 162, 235, 0.7)",
+                "rgba(255, 206, 86, 0.7)",
+                "rgba(75, 192, 192, 0.7)",
+                "rgba(153, 102, 255, 0.7)",
+                "rgba(255, 159, 64, 0.7)",
+                "rgba(199, 199, 199, 0.7)",
+                "rgba(83, 102, 255, 0.7)",
+                "rgba(255, 99, 255, 0.7)",
+                "rgba(99, 255, 132, 0.7)"
+              ],
+              borderColor: "rgba(255,255,255,0.3)",
+              borderWidth: 2,
+              hoverBorderColor: "#ffffff",
+              hoverBorderWidth: 3
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: { duration: 1000, easing: 'easeInOutQuart' },
+            plugins: {
+              legend: {
+                display: false
+              },
+              tooltip: {
+                backgroundColor: "rgba(0,0,0,0.85)",
+                titleColor: "#fff",
+                bodyColor: "#fff",
+                padding: 12,
+                callbacks: {
+                  title: function(context) {
+                    return songs[context[0].dataIndex]['im:name'].label;
+                  },
+                  label: function(context) {
+                    const index = context.dataIndex;
+                    return [
+                      `Előadó: ${artists[index]}`,
+                      `Pozíció: #${index + 1}`
+                    ];
+                  }
+                }
+              }
+            },
+            scales: {
+              r: {
+                ticks: {
+                  display: false,
+                  backdropColor: "rgba(0,0,0,0)"
+                },
+                grid: { color: "rgba(255,255,255,0.1)" },
+                angleLines: { color: "rgba(255,255,255,0.2)" },
+                pointLabels: {
+                  color: "white",
+                  font: { size: 11 }
+                }
+              }
+            }
+          }
+        });
+      } catch (error) {
+        console.error('Hiba az iTunes chart scraping során:', error);
+        // Fallback adat megjelenítés hiba esetén
+        document.getElementById('itunesChart').parentElement.innerHTML = 
+          '<p style="color: #ff6b6b; text-align: center; padding: 2rem;">Az iTunes adatok betöltése sikertelen. Próbáld újra később!</p>';
+      }
+    }
+
+    loadItunesChart();
+  </script>
+</body>
+</html>
